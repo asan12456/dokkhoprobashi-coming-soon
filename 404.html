@@ -76,7 +76,7 @@ section{position:relative}
 .on .big svg,.big.on svg{transform:none;opacity:1}
 /* hills */
 .land{height:200svh;background:linear-gradient(var(--q4),#8FDCE6 34%,#C9F1DA)}
-.land .in{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(var(--q4,#DDEBFA),#6CCBE0 34%,#BFEFD9 62%,#F7F6C9 84%)}
+.land .in{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(var(--q4,#DDEBFA),#A9D9F0 16%,#83D0E6 28%,#7AD0E0 38%,#BFEFD9 62%,#F7F6C9 84%)}
 .hl{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 .kite{position:absolute;height:auto;overflow:visible;will-change:transform}
 .kite g{transform-origin:60px 80px;animation:kt 4.2s var(--t) ease-in-out infinite alternate}
@@ -87,7 +87,7 @@ section{position:relative}
 /* water */
 .sea{height:275svh;margin-top:-12svh;background:linear-gradient(#19B4C6 0,#0F86B4 16%,#0C5695 40%,#0A2F69 68%,#081640);z-index:2}
 .wv{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:calc(var(--s)*110);animation:wv 11s linear infinite}
-.wv.b{fill:#7FE3E0;opacity:.75;animation-duration:17s;animation-direction:reverse;height:calc(var(--s)*140)}.wv.a{fill:#19B4C6}
+.wv.b{fill:#7FE3E0;opacity:.75;animation-duration:17s;animation-direction:reverse;height:calc(var(--s)*140);bottom:calc(100% + 5px)}.wv.a{fill:#19B4C6}
 @keyframes wv{to{transform:translateX(-50%)}}
 .clip{position:absolute;inset:0;overflow:hidden}
 .ray{position:absolute;top:0;height:50%;width:calc(var(--s)*170);left:var(--x);background:linear-gradient(#E9FFF800,#E9FFF83D 22%,#E9FFF800);transform-origin:top;animation:ry 7s var(--t) ease-in-out infinite alternate}
