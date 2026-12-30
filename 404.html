@@ -45,7 +45,7 @@ svg{display:block}
 .birds svg{position:absolute;width:34px;left:var(--x);top:var(--y);scale:var(--z);fill:#16335F;animation:fp .72s var(--t) ease-in-out infinite alternate}
 @keyframes fp{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
 @keyframes fl{from{transform:translate(-8vw,6vh)}to{transform:translate(118vw,-12vh)}}
-.word{position:absolute;left:50%;bottom:calc(var(--s)*392);width:min(90vw,128svh,1240px);translate:-50% 0}
+.word{position:absolute;left:50%;bottom:calc(var(--s)*418);width:min(90vw,128svh,1240px);translate:-50% 0}
 .word{filter:drop-shadow(0 .25vw 1.6vw #1A0B3A66)}
 .word svg{width:100%;height:auto;fill:#FFFBF6;animation:rise 2.4s cubic-bezier(.16,.8,.24,1) both,bob 9s 2.4s ease-in-out infinite alternate}
 @keyframes rise{from{transform:translateY(135%)}}
@@ -56,7 +56,10 @@ svg{display:block}
 header{position:absolute;inset:clamp(22px,4svh,40px) clamp(22px,4vw,56px) auto;display:flex;justify-content:space-between;align-items:center;gap:20px}
 header svg{height:clamp(34px,3.2vw,48px);width:auto;fill:#FFF9F2}
 header p{font-size:clamp(.95rem,1.1vw,1.15rem);text-align:right;line-height:1.35}
-@media (max-aspect-ratio:1/1){.word{bottom:calc(var(--s)*432)}}
+@media (max-aspect-ratio:14/10){.word{bottom:calc(var(--s)*462)}}
+@media (max-aspect-ratio:1/1){.word{bottom:calc(var(--s)*442)}}
+@media (min-aspect-ratio:16/10){.word{width:min(80vw,106svh,1240px)}.word p{margin-bottom:clamp(6px,.8vw,14px)}}
+@media (min-aspect-ratio:19/10){.word{width:min(80vw,98svh,1240px)}}
 @media (max-height:520px) and (orientation:landscape){.word{width:min(62vw,104svh)}.word p{font-size:1.15rem;margin-bottom:4px}}
 @media (max-width:400px){header{gap:12px}header svg{height:30px}header p{font-size:.86rem;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.c,.stars circle,.shoot,.birds,.birds svg,.word svg,.word p{animation:none}}
@@ -206,7 +209,7 @@ function paint(T){
 }
 function orb(el,u){
  const s=Math.max(innerWidth/1600,innerHeight/1000),w=innerWidth,x=w*(.2+.6*u),y=innerHeight-s*(330+Math.pow(Math.min(1,Math.max(0,Math.sin(Math.PI*u))/.55),.7)*900+(u<0||u>1?-120*Math.min(Math.abs(u),Math.abs(u-1))*8:0));
- el.style.visibility=u>-.12&&u<1.12?'visible':'hidden';el.style.transform=`translate(${x}px,${Math.max(y,innerHeight*(w<700?.2:innerHeight<520?.02:.085))}px)`;
+ el.style.visibility=u>-.12&&u<1.12?'visible':'hidden';el.style.transform=`translate(${x}px,${Math.max(y,innerHeight*(w<700?.2:innerHeight<520||w/innerHeight>1.9?.012:w/innerHeight>1.6?.04:.085))}px)`;
 }
 const mix=(a,b,f)=>a.map((x,i)=>Math.round(x+(b[i]-x)*f)).join(' ');
 let last=-1e9,mx=0,my=0,px=0,py=0,t0=performance.now();
